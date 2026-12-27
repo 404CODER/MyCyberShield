@@ -979,20 +979,6 @@ These are future enhancement areas and should not be interpreted as features alr
 | Database | Cloud Firestore; optional PostgreSQL integration |
 | Development Platform | Google AI Studio |
 
-### Project Guide
-
-**Ms. Bhavana M**  
-Assistant Professor
-
-### Project Team
-
-| Team Member | USN |
-|---|---|
-| Raghava BC | 1RN25CY021 |
-| Gautam M | 1RN25CY040 |
-| Druva D | 1RN25CY037 |
-| Manoj K | 1RN25CY061 |
-
 ---
 
 ## ◈ 21. License
