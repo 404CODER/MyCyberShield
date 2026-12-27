@@ -379,35 +379,6 @@ Do not use real victims' private information or execute suspicious links and fil
 
 ---
 
-## 👥 Project Team
-
-**Institution:** RNS Institute of Technology (RNSIT), Bengaluru  
-**Department:** Computer Science and Engineering – Cyber Security  
-**Academic Year:** 2026–2027
-
-| Team Member | USN |
-|---|---|
-| Raghava BC | 1RN25CY021 |
-| Gautam M | 1RN25CY040 |
-| Druva D | 1RN25CY037 |
-| Manoj K | 1RN25CY061 |
-
-**Project Guide:** Ms. Bhavana M  
-Assistant Professor
-
----
-
-## 🎓 Academic Project
-
-This project is developed as part of the Community Project initiative at RNS Institute of Technology.
-
-**Project Title:**
-
-CYBER SECURITY AWARENESS PLATFORM FOR PHISHING, DIGITAL ARREST SCAMS, AND MALICIOUS APPLICATIONS
-
-**Project Name:** CyberShield
-
----
 
 ## 🤝 Contributions
 
