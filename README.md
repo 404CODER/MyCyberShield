@@ -1,30 +1,32 @@
-# 🛡️ CyberShield
 
+# 🛡️ CyberShield
 ### Cybercrime Prevention, Protection & Awareness Platform
 
-\<p align="center">
-&#x20; \<strong>Recognise Threats. Verify Before You Trust. Stay Cyber Safe.\</strong>
-&#x20; \<br/>
-&#x20; An intelligent cybersecurity awareness platform designed to help users identify, understand and respond to phishing attacks, digital arrest scams, malicious applications and other online threats.
-\</p>
+<p align="center">
+  <strong>Recognise Threats. Verify Before You Trust. Stay Cyber Safe.</strong>
+  <br/>
+  An intelligent cybersecurity awareness platform designed to help users identify, understand and respond to phishing attacks, digital arrest scams, malicious applications and other online threats.
+</p>
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/Project-CyberShield-173B67?style=for-the-badge](https://img.shields.io/badge/Project-CyberShield-173B67?style=for-the-badge)" />
-&#x20; \<img src="[https://img.shields.io/badge/Domain-Cyber%20Security-287C78?style=for-the-badge](https://img.shields.io/badge/Domain-Cyber%20Security-287C78?style=for-the-badge)" />
-&#x20; \<img src="[https://img.shields.io/badge/Platform-Web%20Application-527A9A?style=for-the-badge](https://img.shields.io/badge/Platform-Web%20Application-527A9A?style=for-the-badge)" />
-&#x20; \<img src="[https://img.shields.io/badge/AI-Google%20Gemini-8B6CCF?style=for-the-badge](https://img.shields.io/badge/AI-Google%20Gemini-8B6CCF?style=for-the-badge)" />
-&#x20; \<img src="[https://img.shields.io/badge/Status-Active%20Development-299764?style=for-the-badge](https://img.shields.io/badge/Status-Active%20Development-299764?style=for-the-badge)" />
-\</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Project-CyberShield-173B67?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Domain-Cyber%20Security-287C78?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Platform-Web%20Application-527A9A?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/AI-Google%20Gemini-8B6CCF?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Status-Active%20Development-299764?style=for-the-badge" />
+</p>
 
-\<p align="center">
-&#x20; \<a href="[https://mycybershield.ai.studio/](https://mycybershield.ai.studio/)">\<strong>🌐 Live Application\</strong>\</a>
-\</p>
+<p align="center">
+  <a href="https://mycybershield.ai.studio/">
+    <strong>🌐 EXPLORE LIVE APPLICATION</strong>
+  </a>
+</p>
 
 ---
 
-## 📌 1. About CyberShield
+## ◈ 1. About CyberShield
 
-CyberShield is an integrated cybersecurity awareness and assistance platform developed to help individuals recognise, understand and respond to common digital threats.
+**CyberShield** is an integrated cybersecurity awareness and assistance platform developed to help individuals recognise, understand and respond to common digital threats.
 
 With the rapid growth of digital payments, online banking, social media and internet-based services, cybercriminals increasingly use phishing attacks, fraudulent websites, digital arrest scams and malicious applications to target ordinary internet users.
 
@@ -38,17 +40,17 @@ The platform combines educational and analytical capabilities to encourage safer
 
 To create a safer digital environment by making cybersecurity knowledge, threat awareness and practical security guidance accessible to everyone.
 
-### Our Three Core Pillars
+### The Three Pillars of CyberShield
 
-| Pillar     | Purpose                                                                                     |
-| ---------- | ------------------------------------------------------------------------------------------- |
-| Prevention | Educating users about cyber threats and ways to avoid them.                                 |
-| Protection | Providing tools to examine suspicious digital content and identify potential warning signs. |
-| Awareness  | Improving cybersecurity knowledge through simulations, quizzes and learning resources.      |
+| Pillar | Purpose |
+|---|---|
+| 🛡️ Prevention | Educating users about cyber threats and ways to avoid them. |
+| 🔍 Protection | Providing tools to examine suspicious digital content and identify potential warning signs. |
+| 🎓 Awareness | Improving cybersecurity knowledge through simulations, quizzes and learning resources. |
 
 ---
 
-## 🚨 2. Problem Statement
+## ◈ 2. Problem Statement
 
 The increasing dependence on digital services has exposed individuals to various forms of cybercrime.
 
@@ -74,10 +76,10 @@ Many users are unaware of the warning signs until they become victims.
 According to the National Crime Records Bureau (NCRB), registered cybercrime cases in India have increased over recent years.
 
 | Year | Registered Cybercrime Cases |
-| ---- | --------------------------: |
-| 2022 |                      65,893 |
-| 2023 |                      86,420 |
-| 2024 |                    1,01,928 |
+|---|---:|
+| 2022 | 65,893 |
+| 2023 | 86,420 |
+| 2024 | 1,01,928 |
 
 - Approximately 17.9% increase in registered cases between 2023 and 2024.
 - Karnataka recorded 21,993 registered cybercrime cases in 2024.
@@ -88,7 +90,7 @@ According to the National Crime Records Bureau (NCRB), registered cybercrime cas
 
 ---
 
-## 💡 3. Proposed Solution
+## ◈ 3. Proposed Solution
 
 CyberShield provides a centralized web-based platform that combines cybersecurity education, suspicious-content assessment, interactive learning and incident-reporting assistance.
 
@@ -115,7 +117,7 @@ The platform enables users to:
 
 ---
 
-## 🛡️ 4. Cybersecurity Awareness Modules
+## ◈ 4. Cybersecurity Awareness Modules
 
 CyberShield provides dedicated awareness modules for three major cyber threat categories.
 
@@ -123,7 +125,7 @@ CyberShield provides dedicated awareness modules for three major cyber threat ca
 
 An educational module designed to help users recognise phishing attacks and understand how cybercriminals deceive victims.
 
-Features include:
+**Features:**
 
 - Understanding phishing attacks.
 - Identifying suspicious emails and messages.
@@ -138,7 +140,7 @@ Features include:
 
 Educates users about digital arrest scams in which fraudsters impersonate police officers, government officials or investigation agencies.
 
-Features include:
+**Features:**
 
 - Explanation of digital arrest scams.
 - Common impersonation techniques.
@@ -153,7 +155,7 @@ Features include:
 
 Helps users understand how malicious applications may misuse mobile permissions and compromise privacy.
 
-Features include:
+**Features:**
 
 - Understanding application permissions.
 - Identifying excessive permission requests.
@@ -168,7 +170,7 @@ Features include:
 
 ---
 
-## 🔍 5. AI-Powered Threat Analysis & Security Tools
+## ◈ 5. AI-Powered Threat Analysis & Security Tools
 
 CyberShield includes a centralized threat-analysis interface that combines multiple analysis capabilities.
 
@@ -176,14 +178,14 @@ CyberShield includes a centralized threat-analysis interface that combines multi
 
 Uses Google Gemini API through the server-side backend to provide AI-assisted analysis of suspicious digital content.
 
-Supported input categories include:
+**Supported input categories:**
 
 - SMS messages.
 - Email content.
 - WhatsApp messages.
 - Suspicious URLs.
 
-Analysis capabilities include:
+**Analysis capabilities:**
 
 - Preliminary threat classification.
 - Risk-level assessment.
@@ -200,7 +202,7 @@ The application uses the Gemini model configured in the backend for text analysi
 
 Provides a structured inspection workflow for examining suspicious websites and URLs.
 
-Features include:
+**Features:**
 
 - URL syntax validation.
 - URL structure and domain examination.
@@ -218,7 +220,7 @@ The inspection workflow communicates when a website is inaccessible, blocked, re
 
 Helps users understand QR-code phishing attacks, commonly known as quishing.
 
-Features include:
+**Features:**
 
 - QR code image processing.
 - QR payload decoding.
@@ -234,7 +236,7 @@ The application uses the jsQR library for QR-code decoding.
 
 Provides an educational assessment of application permission information.
 
-Features include:
+**Features:**
 
 - Permission selection and assessment.
 - Sensitive permission identification.
@@ -247,7 +249,7 @@ Features include:
 
 CyberShield includes a threat-analysis engine that combines indicators from different sources.
 
-Supported evidence categories include:
+**Supported evidence categories:**
 
 - Suspicious messages.
 - URLs.
@@ -261,7 +263,7 @@ The platform can correlate related threat indicators and present a unified threa
 
 An integrated conversational assistant powered by the server-side Gemini integration.
 
-Features include:
+**Features:**
 
 - Cybersecurity-related questions and answers.
 - Basic threat awareness assistance.
@@ -273,7 +275,7 @@ Features include:
 
 ---
 
-## 🎮 6. Interactive Cybersecurity Learning
+## ◈ 6. Interactive Cybersecurity Learning
 
 CyberShield uses interactive learning experiences to help users understand threats through practical scenarios.
 
@@ -281,7 +283,7 @@ CyberShield uses interactive learning experiences to help users understand threa
 
 Scenario-based activities that demonstrate how cybercriminals use deception and manipulation.
 
-Features include:
+**Features:**
 
 - Realistic fictional scam scenarios.
 - Identification of suspicious elements.
@@ -301,7 +303,7 @@ It helps users understand how cyberattacks may develop and what warning signs th
 
 Provides educational scenarios to help users practise responding to potential cyber incidents.
 
-Features include:
+**Features:**
 
 - Incident-based learning scenarios.
 - Response decision-making.
@@ -313,7 +315,7 @@ Features include:
 
 An interactive quiz system designed to evaluate users' cybersecurity knowledge.
 
-Features include:
+**Features:**
 
 - Multiple quiz categories.
 - Interactive questions.
@@ -330,7 +332,7 @@ Features include:
 
 A self-assessment module that evaluates users' digital safety habits.
 
-Features include:
+**Features:**
 
 - Cybersecurity habit questionnaire.
 - Multiple assessment questions.
@@ -346,7 +348,7 @@ Features include:
 
 A centralized educational resource section containing cybersecurity learning materials.
 
-Features include:
+**Features:**
 
 - Cybersecurity articles.
 - Learning categories.
@@ -358,7 +360,7 @@ Features include:
 
 ---
 
-## 🚨 7. Cybercrime Reporting & Incident Assistance
+## ◈ 7. Cybercrime Reporting & Incident Assistance
 
 The Reporting Assistance module helps users understand what to do when they encounter or become victims of cybercrime.
 
@@ -368,7 +370,7 @@ It provides organized incident guidance and access to relevant official reportin
 
 Helps users identify appropriate reporting channels based on the type of cyber incident.
 
-Features include:
+**Features:**
 
 - Incident category selection.
 - Incident-specific guidance.
@@ -387,7 +389,7 @@ Supports quick access to relevant incident categories and reporting instructions
 
 Helps users organize incident information into a structured report.
 
-Features include:
+**Features:**
 
 - Incident details.
 - Relevant event information.
@@ -399,7 +401,7 @@ Features include:
 
 Provides a way to organize incident-related evidence and supporting information.
 
-Features include:
+**Features:**
 
 - Evidence record creation.
 - Chronological evidence organization.
@@ -414,25 +416,25 @@ The evidence locker is an organizational assistance tool, not a certified forens
 
 CyberShield provides guidance and access to relevant official services.
 
-| Resource                              | Purpose                                                                            | Official Website / Contact                                     |
-| ------------------------------------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------- |
-| National Cyber Crime Reporting Portal | Reporting cybercrime incidents                                                     | [https://cybercrime.gov.in/](https://cybercrime.gov.in/)       |
-| Financial Cyber Fraud Helpline        | Immediate assistance after financial cyber fraud                                   | 1930                                                           |
-| CEIR                                  | Lost or stolen mobile device assistance                                            | [https://www.ceir.gov.in/](https://www.ceir.gov.in/)           |
-| Sanchar Saathi                        | Reporting suspected fraudulent communications through Chakshu and related services | [https://sancharsaathi.gov.in/](https://sancharsaathi.gov.in/) |
-| Emergency Response                    | Immediate physical emergency assistance                                            | 112                                                            |
+| Resource | Purpose | Official Website / Contact |
+|---|---|---|
+| National Cyber Crime Reporting Portal | Reporting cybercrime incidents | [cybercrime.gov.in](https://cybercrime.gov.in/) |
+| Financial Cyber Fraud Helpline | Immediate assistance after financial cyber fraud | **1930** |
+| CEIR | Lost or stolen mobile device assistance | [ceir.gov.in](https://www.ceir.gov.in/) |
+| Sanchar Saathi | Reporting suspected fraudulent communications through Chakshu and related services | [sancharsaathi.gov.in](https://sancharsaathi.gov.in/) |
+| Emergency Response | Immediate physical emergency assistance | **112** |
 
 **Important:** CyberShield does not independently register police complaints, investigate cybercrime incidents or guarantee recovery of lost money. Users are guided towards the appropriate official services.
 
 ---
 
-## 👤 8. User Dashboard & Administration
+## ◈ 8. User Dashboard & Administration
 
 ### 8.1 User Dashboard
 
 A personalized dashboard that provides users with an overview of their cybersecurity learning activity.
 
-Features include:
+**Features:**
 
 - Overall awareness score.
 - Learning progress.
@@ -450,7 +452,7 @@ Features include:
 
 Provides account-related functionality.
 
-Features include:
+**Features:**
 
 - User registration.
 - Login and logout.
@@ -464,7 +466,7 @@ Features include:
 
 A dedicated administrative interface for managing platform content and user-related information.
 
-Features include:
+**Features:**
 
 - Administrative analytics.
 - User management.
@@ -478,7 +480,7 @@ Administrative access is protected through authenticated server-side verificatio
 
 ---
 
-## 🔐 9. Authentication & User Management
+## ◈ 9. Authentication & User Management
 
 CyberShield uses Firebase Authentication to manage user identity and application access.
 
@@ -506,20 +508,20 @@ The backend verifies Firebase authentication tokens before allowing access to pr
 
 ---
 
-## 🧠 10. AI & Intelligent Technologies
+## ◈ 10. AI & Intelligent Technologies
 
 CyberShield integrates Google Gemini API to support selected AI-assisted cybersecurity workflows.
 
-| Technology                    | Application                                    |
-| ----------------------------- | ---------------------------------------------- |
-| Google Gemini API             | Suspicious message and URL analysis            |
-| Google Gemini API             | Threat explanations and recommendations        |
-| Google Gemini API             | Website inspection explanations                |
-| Google Gemini API             | CyberBot conversational assistance             |
-| TypeScript Security Utilities | URL validation and security checks             |
-| Threat Analysis Engine        | Unified threat report generation               |
-| Threat Correlation Engine     | Correlation of related threat indicators       |
-| Zod                           | Request validation and structured input checks |
+| Technology | Application |
+|---|---|
+| Google Gemini API | Suspicious message and URL analysis |
+| Google Gemini API | Threat explanations and recommendations |
+| Google Gemini API | Website inspection explanations |
+| Google Gemini API | CyberBot conversational assistance |
+| TypeScript Security Utilities | URL validation and security checks |
+| Threat Analysis Engine | Unified threat report generation |
+| Threat Correlation Engine | Correlation of related threat indicators |
+| Zod | Request validation and structured input checks |
 
 ### AI Processing Workflow
 
@@ -536,13 +538,15 @@ The Gemini API key is accessed through server-side environment configuration and
 
 ---
 
-## 🏗️ 11. System Architecture
+## ◈ 11. System Architecture
 
 CyberShield follows a modular full-stack architecture with a React frontend, Express backend, Firebase services and optional PostgreSQL integration.
 
+### Architecture Diagram
+
 ```mermaid
 flowchart TB
-    A["CYBERSHIELD PLATFORM"]
+    A["🛡️ CYBERSHIELD PLATFORM"]
 
     A --> B["React + TypeScript Frontend"]
 
@@ -560,7 +564,7 @@ flowchart TB
 
     J --> L["Rule-Based Analysis"]
     J --> M["Gemini AI Integration"]
-    K --> N["Safe Website Retrieval & Inspection"]
+    K --> N["Website Retrieval & Inspection"]
 
     H --> O["Firebase Admin Authentication"]
     H --> P["Optional PostgreSQL Services"]
@@ -591,40 +595,40 @@ flowchart TB
 
 ---
 
-## 🛠️ 12. Technology Stack
+## ◈ 12. Technology Stack
 
 The following technologies are present in the supplied project source and dependency configuration.
 
-| Layer                        | Technologies               |
-| ---------------------------- | -------------------------- |
-| Frontend                     | React 19                   |
-| Programming Language         | TypeScript                 |
-| Build Tool                   | Vite 8                     |
-| Styling                      | Tailwind CSS 4, Custom CSS |
-| Backend                      | Node.js, Express.js 4      |
-| AI Integration               | Google Gemini API          |
-| AI SDK                       | `@google/genai`            |
-| Authentication               | Firebase Authentication    |
-| Primary Application Database | Cloud Firestore            |
-| Server-side Authentication   | Firebase Admin SDK         |
-| SQL Database Integration     | PostgreSQL                 |
-| ORM                          | Drizzle ORM                |
-| Database Driver              | node-postgres (`pg`)       |
-| Input Validation             | Zod                        |
-| HTML Parsing                 | Cheerio                    |
-| QR Code Processing           | jsQR                       |
-| Charts & Analytics           | Recharts                   |
-| PDF Generation               | jsPDF                      |
-| Icons                        | Lucide React               |
-| Development Runtime          | tsx                        |
-| Version Control              | Git, GitHub                |
-| Development Platform         | Google AI Studio           |
+| Layer | Technologies |
+|---|---|
+| Frontend | React 19 |
+| Programming Language | TypeScript |
+| Build Tool | Vite 8 |
+| Styling | Tailwind CSS 4, Custom CSS |
+| Backend | Node.js, Express.js 4 |
+| AI Integration | Google Gemini API |
+| AI SDK | `@google/genai` |
+| Authentication | Firebase Authentication |
+| Primary Application Database | Cloud Firestore |
+| Server-side Authentication | Firebase Admin SDK |
+| SQL Database Integration | PostgreSQL |
+| ORM | Drizzle ORM |
+| Database Driver | node-postgres (`pg`) |
+| Input Validation | Zod |
+| HTML Parsing | Cheerio |
+| QR Code Processing | jsQR |
+| Charts & Analytics | Recharts |
+| PDF Generation | jsPDF |
+| Icons | Lucide React |
+| Development Runtime | tsx |
+| Version Control | Git, GitHub |
+| Development Platform | Google AI Studio |
 
 *PostgreSQL is an optional server-side integration controlled by SQL environment configuration. The application also uses Firebase Authentication and Firestore. Configure the required services before running all backend features.*
 
 ---
 
-## 🔄 13. Application Workflow
+## ◈ 13. Application Workflow
 
 CyberShield follows a structured process for analysing suspicious digital content.
 
@@ -671,7 +675,7 @@ flowchart TD
 
 ---
 
-## 📂 14. Project Structure
+## ◈ 14. Project Structure
 
 The application is organized into reusable components, pages, utilities, data modules, authentication services and backend services.
 
@@ -774,17 +778,23 @@ CyberShield/
 
 ---
 
-## 🌐 15. Live Application
+## ◈ 15. Live Application
 
-**Live Website:**
+### 🌐 CyberShield – Live Website
 
-[https://mycybershield.ai.studio/](https://mycybershield.ai.studio/)
+<p align="center">
+  <a href="https://mycybershield.ai.studio/">
+    <img src="https://img.shields.io/badge/OPEN_CYBERSHIELD-LIVE_APPLICATION-00BFA6?style=for-the-badge" />
+  </a>
+</p>
+
+**Website:** https://mycybershield.ai.studio/
 
 CyberShield is accessible through a modern web browser and provides its cybersecurity awareness and analysis features through a unified web interface.
 
 ---
 
-## ⚙️ 16. Local Setup & Installation
+## ◈ 16. Local Setup & Installation
 
 ### Prerequisites
 
@@ -857,7 +867,7 @@ npm start
 
 ---
 
-## 🔒 17. Security, Privacy & Responsible Use
+## ◈ 17. Security, Privacy & Responsible Use
 
 CyberShield incorporates security-focused application logic to improve safe handling of user inputs and protect application data.
 
@@ -903,11 +913,11 @@ The inspection process is designed to avoid blindly trusting user-supplied URLs 
 
 ---
 
-## 🧪 18. Testing & Validation
+## ◈ 18. Testing & Validation
 
 The project contains test files for important security and application logic.
 
-Testing coverage includes:
+### Testing Areas
 
 - URL and message security utilities.
 - Threat engine processing.
@@ -929,7 +939,7 @@ npm run lint
 
 ---
 
-## 🔮 19. Future Scope
+## ◈ 19. Future Scope
 
 Potential future improvements include:
 
@@ -950,30 +960,42 @@ These are future enhancement areas and should not be interpreted as features alr
 
 ---
 
-## 👥 20. Project Information
+## ◈ 20. Project Information
 
-| Field                | Details                                                                                          |
-| -------------------- | ------------------------------------------------------------------------------------------------ |
-| Project Name         | CyberShield                                                                                      |
-| Project Title        | Cyber Security Awareness Platform for Phishing, Digital Arrest Scams, and Malicious Applications |
-| Institution          | RNS Institute of Technology (RNSIT), Bengaluru                                                   |
-| Department           | Computer Science and Engineering – Cyber Security                                                |
-| Academic Year        | 2026–2027                                                                                        |
-| Project Category     | Community Project                                                                                |
-| Domain               | Cybersecurity                                                                                    |
-| Platform             | Web Application                                                                                  |
-| Frontend             | React + TypeScript                                                                               |
-| Backend              | Node.js + Express                                                                                |
-| AI Integration       | Google Gemini API                                                                                |
-| Authentication       | Firebase Authentication                                                                          |
-| Database             | Cloud Firestore; optional PostgreSQL integration                                                 |
-| Development Platform | Google AI Studio                                                                                 |
+| Field | Details |
+|---|---|
+| Project Name | CyberShield |
+| Project Title | Cyber Security Awareness Platform for Phishing, Digital Arrest Scams, and Malicious Applications |
+| Institution | RNS Institute of Technology (RNSIT), Bengaluru |
+| Department | Computer Science and Engineering – Cyber Security |
+| Academic Year | 2026–2027 |
+| Project Category | Community Project |
+| Domain | Cybersecurity |
+| Platform | Web Application |
+| Frontend | React + TypeScript |
+| Backend | Node.js + Express |
+| AI Integration | Google Gemini API |
+| Authentication | Firebase Authentication |
+| Database | Cloud Firestore; optional PostgreSQL integration |
+| Development Platform | Google AI Studio |
 
+### Project Guide
 
+**Ms. Bhavana M**  
+Assistant Professor
+
+### Project Team
+
+| Team Member | USN |
+|---|---|
+| Raghava BC | 1RN25CY021 |
+| Gautam M | 1RN25CY040 |
+| Druva D | 1RN25CY037 |
+| Manoj K | 1RN25CY061 |
 
 ---
 
-## 📜 21. License
+## ◈ 21. License
 
 A license should be selected and added to the repository before the project is distributed as open-source software.
 
@@ -981,7 +1003,7 @@ If no license is included, the project remains under its default copyright terms
 
 ---
 
-## 🛡️ 22. Our Mission
+## ◈ 22. Our Mission
 
 > **Prevention. Protection. Awareness.**
 
@@ -989,4 +1011,16 @@ CyberShield aims to bridge the gap between cybersecurity knowledge and everyday 
 
 By combining threat awareness, AI-assisted analysis, practical security tools, interactive learning and reporting guidance, the platform encourages users to become more informed and responsible digital citizens.
 
-\<p align="center">   \<strong>🛡️ CYBERSHIELD\</strong>   \<br/>   \<em>Building a safer digital environment, one informed user at a time.\</em>   \<br/>\<br/>   \<a href="[https://mycybershield.ai.studio/](https://mycybershield.ai.studio/)">Visit CyberShield\</a> \</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/CYBERSHIELD-PREVENTION_•_PROTECTION_•_AWARENESS-071A2C?style=for-the-badge" />
+</p>
+
+<h3 align="center">🛡️ CYBERSHIELD</h3>
+
+<p align="center">
+  <strong>Building a safer digital environment, one informed user at a time.</strong>
+  <br/><br/>
+  <a href="https://mycybershield.ai.studio/">
+    🌐 Visit CyberShield
+  </a>
+</p>
