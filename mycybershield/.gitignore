@@ -1,0 +1,31 @@
+
+# Dependencies
+node_modules/
+
+# Build output
+build/
+dist/
+coverage/
+
+# Google AI Studio temporary artifacts
+.aistudio/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# ZIP archives
+*.zip
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor files
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db

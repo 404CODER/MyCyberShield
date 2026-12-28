@@ -1,0 +1,516 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reusable primitives
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        request.auth.token.email == 'devvops21@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isBoundedStringList(arr, maxLen) {
+      return arr is list &&
+        arr.size() <= maxLen &&
+        (arr.size() == 0 || (
+          arr[0] is string && arr[0].size() <= 80 &&
+          arr[arr.size() - 1] is string && arr[arr.size() - 1].size() <= 80
+        ));
+    }
+
+    // Validation blueprint: UserProfile
+    function isValidUserProfile(data) {
+      return data.keys().hasAll([
+          'uid',
+          'displayName',
+          'role',
+          'xp',
+          'streakDays',
+          'completedModules',
+          'completedPhishingIds',
+          'completedSimulationIds',
+          'completedAppAuditIds',
+          'completedArticleIds',
+          'earnedBadges',
+          'quizzesTaken',
+          'bestQuizPercent',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid',
+          'displayName',
+          'role',
+          'accountStatus',
+          'xp',
+          'streakDays',
+          'completedModules',
+          'completedPhishingIds',
+          'completedSimulationIds',
+          'completedAppAuditIds',
+          'completedArticleIds',
+          'earnedBadges',
+          'quizzesTaken',
+          'bestQuizPercent',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        isValidId(data.uid) &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80 &&
+        data.role is string && (data.role == 'citizen' || data.role == 'admin') &&
+        (!('accountStatus' in data) || (data.accountStatus is string && (data.accountStatus == 'active' || data.accountStatus == 'suspended'))) &&
+        data.xp is int && data.xp >= 0 && data.xp <= 1000000 &&
+        data.streakDays is int && data.streakDays >= 0 && data.streakDays <= 3650 &&
+        isBoundedStringList(data.completedModules, 20) &&
+        isBoundedStringList(data.completedPhishingIds, 30) &&
+        isBoundedStringList(data.completedSimulationIds, 30) &&
+        isBoundedStringList(data.completedAppAuditIds, 30) &&
+        isBoundedStringList(data.completedArticleIds, 40) &&
+        isBoundedStringList(data.earnedBadges, 30) &&
+        data.quizzesTaken is int && data.quizzesTaken >= 0 && data.quizzesTaken <= 10000 &&
+        data.bestQuizPercent is int && data.bestQuizPercent >= 0 && data.bestQuizPercent <= 100 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // Validation blueprint: QuizResult
+    function isValidQuizResult(data) {
+      return data.keys().hasAll([
+          'ownerUid',
+          'category',
+          'score',
+          'total',
+          'percent',
+          'xpEarned',
+          'durationSeconds',
+          'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerUid',
+          'category',
+          'score',
+          'total',
+          'percent',
+          'xpEarned',
+          'durationSeconds',
+          'createdAt'
+        ]) &&
+        isValidId(data.ownerUid) &&
+        data.category is string &&
+        (
+          data.category == 'all' ||
+          data.category == 'phishing' ||
+          data.category == 'digital_arrest' ||
+          data.category == 'malicious_apps' ||
+          data.category == 'password_security' ||
+          data.category == 'payment_safety' ||
+          data.category == 'general_awareness'
+        ) &&
+        data.total is int && data.total >= 1 && data.total <= 50 &&
+        data.score is int && data.score >= 0 && data.score <= data.total &&
+        data.percent is int && data.percent >= 0 && data.percent <= 100 &&
+        data.xpEarned is int && data.xpEarned >= 0 && data.xpEarned <= 2000 &&
+        data.durationSeconds is int && data.durationSeconds >= 0 && data.durationSeconds <= 7200 &&
+        data.createdAt is timestamp;
+    }
+
+    // Validation blueprint: ThreatAnalysis
+    function isValidThreatAnalysis(data) {
+      return data.keys().hasAll([
+          'ownerUid',
+          'inputType',
+          'redactedPreview',
+          'riskLevel',
+          'riskScore',
+          'threatCategory',
+          'summary',
+          'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerUid',
+          'inputType',
+          'redactedPreview',
+          'riskLevel',
+          'riskScore',
+          'threatCategory',
+          'summary',
+          'createdAt'
+        ]) &&
+        isValidId(data.ownerUid) &&
+        data.inputType is string &&
+        (data.inputType == 'message' || data.inputType == 'url' || data.inputType == 'combined') &&
+        data.redactedPreview is string && data.redactedPreview.size() >= 1 && data.redactedPreview.size() <= 200 &&
+        data.riskLevel is string &&
+        (data.riskLevel == 'low' || data.riskLevel == 'medium' || data.riskLevel == 'high' || data.riskLevel == 'critical') &&
+        data.riskScore is int && data.riskScore >= 0 && data.riskScore <= 100 &&
+        data.threatCategory is string && data.threatCategory.size() >= 1 && data.threatCategory.size() <= 80 &&
+        data.summary is string && data.summary.size() >= 1 && data.summary.size() <= 600 &&
+        data.createdAt is timestamp;
+    }
+
+    // Validation blueprint: ScamReport
+    function isValidScamReport(data) {
+      return data.keys().hasAll([
+          'referenceCode',
+          'reporterUid',
+          'category',
+          'severity',
+          'channel',
+          'title',
+          'description',
+          'moneyLost',
+          'status',
+          'adminNote',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'referenceCode',
+          'reporterUid',
+          'category',
+          'severity',
+          'channel',
+          'title',
+          'description',
+          'moneyLost',
+          'status',
+          'adminNote',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.referenceCode is string && data.referenceCode.size() >= 4 && data.referenceCode.size() <= 32 &&
+        data.referenceCode.matches('^CS-[A-Z0-9\\-]+$') &&
+        isValidId(data.reporterUid) &&
+        data.category is string &&
+        (data.category == 'phishing' || data.category == 'digital_arrest' || data.category == 'malicious_app' || data.category == 'financial_fraud' || data.category == 'impersonation') &&
+        data.severity is string &&
+        (data.severity == 'low' || data.severity == 'medium' || data.severity == 'high' || data.severity == 'critical') &&
+        data.channel is string &&
+        (data.channel == 'email' || data.channel == 'sms' || data.channel == 'phone_call' || data.channel == 'video_call' || data.channel == 'messaging_app' || data.channel == 'website' || data.channel == 'app_store') &&
+        data.title is string && data.title.size() >= 5 && data.title.size() <= 120 &&
+        data.description is string && data.description.size() >= 15 && data.description.size() <= 1500 &&
+        data.moneyLost is bool &&
+        data.status is string &&
+        (data.status == 'submitted' || data.status == 'under_review' || data.status == 'resolved') &&
+        data.adminNote is string && data.adminNote.size() <= 500 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // Collection: userProfiles (owner-scoped or admin)
+    match /userProfiles/{userId} {
+      allow get: if isVerified() && isValidId(userId) && (request.auth.uid == userId || isAdmin());
+      allow list: if isVerified() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow create: if isVerified() &&
+        isValidId(userId) &&
+        isValidUserProfile(incoming()) &&
+        incoming().uid == request.auth.uid &&
+        userId == request.auth.uid &&
+        incoming().role == 'citizen' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerified() &&
+        isValidId(userId) &&
+        isValidUserProfile(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          (
+            request.auth.uid == userId &&
+            incoming().role == existing().role &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'displayName',
+              'xp',
+              'streakDays',
+              'completedModules',
+              'completedPhishingIds',
+              'completedSimulationIds',
+              'completedAppAuditIds',
+              'completedArticleIds',
+              'earnedBadges',
+              'quizzesTaken',
+              'bestQuizPercent',
+              'updatedAt'
+            ])
+          ) ||
+          (
+            isAdmin() &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'displayName',
+              'role',
+              'accountStatus',
+              'xp',
+              'streakDays',
+              'completedModules',
+              'completedPhishingIds',
+              'completedSimulationIds',
+              'completedAppAuditIds',
+              'completedArticleIds',
+              'earnedBadges',
+              'quizzesTaken',
+              'bestQuizPercent',
+              'updatedAt'
+            ])
+          )
+        );
+      allow delete: if isAdmin() && isValidId(userId);
+    }
+
+    // Collection: quizResults (owner-scoped or admin)
+    match /quizResults/{resultId} {
+      allow get: if isVerified() && isValidId(resultId) && (resource.data.ownerUid == request.auth.uid || isAdmin());
+      allow list: if isVerified() && (resource.data.ownerUid == request.auth.uid || isAdmin());
+      allow create: if isVerified() &&
+        isValidId(resultId) &&
+        isValidQuizResult(incoming()) &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isVerified() && isValidId(resultId) && (resource.data.ownerUid == request.auth.uid || isAdmin());
+    }
+
+    // Collection: threatAnalyses (private advisory history)
+    match /threatAnalyses/{analysisId} {
+      allow get: if isVerified() && isValidId(analysisId) && (resource.data.ownerUid == request.auth.uid || isAdmin());
+      allow list: if isVerified() && (resource.data.ownerUid == request.auth.uid || isAdmin());
+      allow create: if isVerified() &&
+        isValidId(analysisId) &&
+        isValidThreatAnalysis(incoming()) &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isVerified() && isValidId(analysisId) && (resource.data.ownerUid == request.auth.uid || isAdmin());
+    }
+
+    // Collection: scamReports (reporter creates & reads own; admin triages & updates status)
+    match /scamReports/{reportId} {
+      allow get: if isVerified() && isValidId(reportId) && (resource.data.reporterUid == request.auth.uid || isAdmin());
+      allow list: if isVerified() && (resource.data.reporterUid == request.auth.uid || isAdmin());
+      allow create: if isVerified() &&
+        isValidId(reportId) &&
+        isValidScamReport(incoming()) &&
+        incoming().reporterUid == request.auth.uid &&
+        incoming().status == 'submitted' &&
+        incoming().adminNote == '' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerified() &&
+        isValidId(reportId) &&
+        isValidScamReport(incoming()) &&
+        incoming().reporterUid == existing().reporterUid &&
+        incoming().referenceCode == existing().referenceCode &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        isAdmin() &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'adminNote', 'severity', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(reportId);
+    }
+
+    // Collection: admins (read-only membership verification)
+    match /admins/{adminUid} {
+      allow get: if isVerified() && isValidId(adminUid) && (request.auth.uid == adminUid || isAdmin());
+      allow list: if isAdmin();
+      allow write: if false;
+    }
+
+    // Validation blueprint: CmsArticle
+    function isValidCmsArticle(data) {
+      return data.keys().hasAll(['title', 'category', 'level', 'readMinutes', 'summary', 'body', 'createdByUid', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['title', 'category', 'level', 'readMinutes', 'summary', 'body', 'createdByUid', 'createdAt', 'updatedAt']) &&
+        data.title is string && data.title.size() >= 5 && data.title.size() <= 140 &&
+        data.category is string && data.category.size() >= 2 && data.category.size() <= 80 &&
+        data.level is string && (data.level == 'Beginner' || data.level == 'Intermediate' || data.level == 'Advanced') &&
+        data.readMinutes is int && data.readMinutes >= 1 && data.readMinutes <= 60 &&
+        data.summary is string && data.summary.size() >= 10 && data.summary.size() <= 360 &&
+        data.body is string && data.body.size() >= 20 && data.body.size() <= 5000 &&
+        isValidId(data.createdByUid) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // Validation blueprint: CmsQuizQuestion
+    function isValidCmsQuizQuestion(data) {
+      return data.keys().hasAll(['category', 'difficulty', 'question', 'options', 'correctIndex', 'explanation', 'createdByUid', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['category', 'difficulty', 'question', 'options', 'correctIndex', 'explanation', 'createdByUid', 'createdAt', 'updatedAt']) &&
+        data.category is string && (
+          data.category == 'phishing' ||
+          data.category == 'digital_arrest' ||
+          data.category == 'malicious_apps' ||
+          data.category == 'password_security' ||
+          data.category == 'payment_safety' ||
+          data.category == 'general_awareness'
+        ) &&
+        data.difficulty is string && (data.difficulty == 'Beginner' || data.difficulty == 'Intermediate' || data.difficulty == 'Advanced') &&
+        data.question is string && data.question.size() >= 10 && data.question.size() <= 300 &&
+        data.options is list && data.options.size() == 4 &&
+        data.options[0] is string && data.options[0].size() >= 1 && data.options[0].size() <= 200 &&
+        data.options[1] is string && data.options[1].size() >= 1 && data.options[1].size() <= 200 &&
+        data.options[2] is string && data.options[2].size() >= 1 && data.options[2].size() <= 200 &&
+        data.options[3] is string && data.options[3].size() >= 1 && data.options[3].size() <= 200 &&
+        data.correctIndex is int && data.correctIndex >= 0 && data.correctIndex <= 3 &&
+        data.explanation is string && data.explanation.size() >= 10 && data.explanation.size() <= 600 &&
+        isValidId(data.createdByUid) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // Validation blueprint: CmsCategory
+    function isValidCmsCategory(data) {
+      return data.keys().hasAll(['name', 'description', 'status', 'createdByUid', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['name', 'description', 'status', 'createdByUid', 'createdAt', 'updatedAt']) &&
+        data.name is string && data.name.size() >= 3 && data.name.size() <= 80 &&
+        data.description is string && data.description.size() >= 5 && data.description.size() <= 240 &&
+        data.status is string && (data.status == 'active' || data.status == 'archived') &&
+        isValidId(data.createdByUid) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // Validation blueprint: Announcement
+    function isValidAnnouncement(data) {
+      return data.keys().hasAll(['title', 'message', 'severity', 'active', 'createdByUid', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['title', 'message', 'severity', 'active', 'createdByUid', 'createdAt', 'updatedAt']) &&
+        data.title is string && data.title.size() >= 4 && data.title.size() <= 120 &&
+        data.message is string && data.message.size() >= 10 && data.message.size() <= 600 &&
+        data.severity is string && (data.severity == 'info' || data.severity == 'warning' || data.severity == 'urgent') &&
+        data.active is bool &&
+        isValidId(data.createdByUid) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // Collection: cmsArticles (public read, verified admin write)
+    match /cmsArticles/{articleId} {
+      allow get, list: if true;
+      allow create: if isAdmin() && isValidId(articleId) && isValidCmsArticle(incoming()) &&
+        incoming().createdByUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(articleId) && isValidCmsArticle(incoming()) &&
+        incoming().createdByUid == existing().createdByUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time;
+      allow delete: if isAdmin() && isValidId(articleId);
+    }
+
+    // Collection: cmsQuizQuestions (public read, verified admin write)
+    match /cmsQuizQuestions/{questionId} {
+      allow get, list: if true;
+      allow create: if isAdmin() && isValidId(questionId) && isValidCmsQuizQuestion(incoming()) &&
+        incoming().createdByUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(questionId) && isValidCmsQuizQuestion(incoming()) &&
+        incoming().createdByUid == existing().createdByUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time;
+      allow delete: if isAdmin() && isValidId(questionId);
+    }
+
+    // Collection: cmsCategories (public read, verified admin write)
+    match /cmsCategories/{categoryId} {
+      allow get, list: if true;
+      allow create: if isAdmin() && isValidId(categoryId) && isValidCmsCategory(incoming()) &&
+        incoming().createdByUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(categoryId) && isValidCmsCategory(incoming()) &&
+        incoming().createdByUid == existing().createdByUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time;
+      allow delete: if isAdmin() && isValidId(categoryId);
+    }
+
+    // Collection: announcements (public read, verified admin write)
+    match /announcements/{announcementId} {
+      allow get, list: if true;
+      allow create: if isAdmin() && isValidId(announcementId) && isValidAnnouncement(incoming()) &&
+        incoming().createdByUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(announcementId) && isValidAnnouncement(incoming()) &&
+        incoming().createdByUid == existing().createdByUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time;
+      allow delete: if isAdmin() && isValidId(announcementId);
+    }
+
+    // Validation blueprint: SelfAssessment
+    function isValidSelfAssessment(data) {
+      return data.keys().hasAll([
+          'ownerUid',
+          'score',
+          'total',
+          'percent',
+          'level',
+          'weakHabitIds',
+          'consentGiven',
+          'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerUid',
+          'score',
+          'total',
+          'percent',
+          'level',
+          'weakHabitIds',
+          'consentGiven',
+          'createdAt'
+        ]) &&
+        isValidId(data.ownerUid) &&
+        data.total is int && data.total >= 1 && data.total <= 20 &&
+        data.score is int && data.score >= 0 && data.score <= data.total &&
+        data.percent is int && data.percent >= 0 && data.percent <= 100 &&
+        data.level is string && (
+          data.level == 'Needs Improvement' ||
+          data.level == 'Moderate Protection' ||
+          data.level == 'Strong Cyber Awareness'
+        ) &&
+        isBoundedStringList(data.weakHabitIds, 20) &&
+        data.consentGiven == true &&
+        data.createdAt is timestamp;
+    }
+
+    // Collection: selfAssessments (strictly consent-gated, owner-scoped or admin)
+    match /selfAssessments/{assessmentId} {
+      allow get: if isVerified() && isValidId(assessmentId) && (resource.data.ownerUid == request.auth.uid || isAdmin());
+      allow list: if isVerified() && (resource.data.ownerUid == request.auth.uid || isAdmin());
+      allow create: if isVerified() &&
+        isValidId(assessmentId) &&
+        isValidSelfAssessment(incoming()) &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().consentGiven == true &&
+        incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isVerified() && isValidId(assessmentId) && (resource.data.ownerUid == request.auth.uid || isAdmin());
+    }
+  }
+}
+

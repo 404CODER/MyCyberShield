@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix Remix CyberShield",
+  "description": "Interactive Cyber Security Awareness Platform for Phishing, Digital Arrest Scams, and Malicious Applications with AI threat analysis, simulations, quizzes, and reporting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

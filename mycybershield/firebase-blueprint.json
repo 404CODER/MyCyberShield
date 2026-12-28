@@ -1,0 +1,410 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private learner profile, XP, completed modules, and earned achievements.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "role": {
+          "type": "string",
+          "enum": ["citizen", "admin"]
+        },
+        "accountStatus": {
+          "type": "string",
+          "enum": ["active", "suspended"]
+        },
+        "xp": {
+          "type": "integer"
+        },
+        "streakDays": {
+          "type": "integer"
+        },
+        "completedModules": {
+          "type": "array"
+        },
+        "completedPhishingIds": {
+          "type": "array"
+        },
+        "completedSimulationIds": {
+          "type": "array"
+        },
+        "completedAppAuditIds": {
+          "type": "array"
+        },
+        "completedArticleIds": {
+          "type": "array"
+        },
+        "earnedBadges": {
+          "type": "array"
+        },
+        "quizzesTaken": {
+          "type": "integer"
+        },
+        "bestQuizPercent": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "role",
+        "xp",
+        "streakDays",
+        "completedModules",
+        "completedPhishingIds",
+        "completedSimulationIds",
+        "completedAppAuditIds",
+        "completedArticleIds",
+        "earnedBadges",
+        "quizzesTaken",
+        "bestQuizPercent",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "QuizResult": {
+      "title": "QuizResult",
+      "description": "Recorded attempt of the interactive cyber safety quiz.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "all",
+            "phishing",
+            "digital_arrest",
+            "malicious_apps",
+            "password_security",
+            "payment_safety",
+            "general_awareness"
+          ]
+        },
+        "score": {
+          "type": "integer"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "percent": {
+          "type": "integer"
+        },
+        "xpEarned": {
+          "type": "integer"
+        },
+        "durationSeconds": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerUid",
+        "category",
+        "score",
+        "total",
+        "percent",
+        "xpEarned",
+        "durationSeconds",
+        "createdAt"
+      ]
+    },
+    "ThreatAnalysis": {
+      "title": "ThreatAnalysis",
+      "description": "Advisory AI analysis summary stored privately for the signed-in user.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "inputType": {
+          "type": "string",
+          "enum": ["message", "url", "combined"]
+        },
+        "redactedPreview": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "riskLevel": {
+          "type": "string",
+          "enum": ["low", "medium", "high", "critical"]
+        },
+        "riskScore": {
+          "type": "integer"
+        },
+        "threatCategory": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerUid",
+        "inputType",
+        "redactedPreview",
+        "riskLevel",
+        "riskScore",
+        "threatCategory",
+        "summary",
+        "createdAt"
+      ]
+    },
+    "ScamReport": {
+      "title": "ScamReport",
+      "description": "Citizen-submitted awareness report describing a suspected scam incident.",
+      "type": "object",
+      "properties": {
+        "referenceCode": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32,
+          "pattern": "^CS-[A-Z0-9\\-]+$"
+        },
+        "reporterUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["phishing", "digital_arrest", "malicious_app", "financial_fraud", "impersonation"]
+        },
+        "severity": {
+          "type": "string",
+          "enum": ["low", "medium", "high", "critical"]
+        },
+        "channel": {
+          "type": "string",
+          "enum": ["email", "sms", "phone_call", "video_call", "messaging_app", "website", "app_store"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 120
+        },
+        "description": {
+          "type": "string",
+          "minLength": 15,
+          "maxLength": 1500
+        },
+        "moneyLost": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["submitted", "under_review", "resolved"]
+        },
+        "adminNote": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "referenceCode",
+        "reporterUid",
+        "category",
+        "severity",
+        "channel",
+        "title",
+        "description",
+        "moneyLost",
+        "status",
+        "adminNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted administrator membership marker keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "grantedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "grantedAt"]
+    },
+    "CmsArticle": {
+      "title": "CmsArticle",
+      "description": "Administrator-managed educational article displayed in CyberShield.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 5, "maxLength": 140 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "level": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced"] },
+        "readMinutes": { "type": "integer" },
+        "summary": { "type": "string", "minLength": 10, "maxLength": 360 },
+        "body": { "type": "string", "minLength": 20, "maxLength": 5000 },
+        "createdByUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "level", "readMinutes", "summary", "body", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "CmsQuizQuestion": {
+      "title": "CmsQuizQuestion",
+      "description": "Administrator-managed quiz question, answer key, and explanation.",
+      "type": "object",
+      "properties": {
+        "category": {
+          "type": "string",
+          "enum": ["phishing", "digital_arrest", "malicious_apps", "password_security", "payment_safety", "general_awareness"]
+        },
+        "difficulty": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced"] },
+        "question": { "type": "string", "minLength": 10, "maxLength": 300 },
+        "options": { "type": "array" },
+        "correctIndex": { "type": "integer" },
+        "explanation": { "type": "string", "minLength": 10, "maxLength": 600 },
+        "createdByUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["category", "difficulty", "question", "options", "correctIndex", "explanation", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "CmsCategory": {
+      "title": "CmsCategory",
+      "description": "Administrator-managed learning category metadata.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 3, "maxLength": 80 },
+        "description": { "type": "string", "minLength": 5, "maxLength": 240 },
+        "status": { "type": "string", "enum": ["active", "archived"] },
+        "createdByUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "description", "status", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Administrator-published cybersecurity awareness announcement.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 4, "maxLength": 120 },
+        "message": { "type": "string", "minLength": 10, "maxLength": 600 },
+        "severity": { "type": "string", "enum": ["info", "warning", "urgent"] },
+        "active": { "type": "boolean" },
+        "createdByUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "message", "severity", "active", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "SelfAssessment": {
+      "title": "SelfAssessment",
+      "description": "Consent-gated summary of a user's Cyber Safety Self-Assessment.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "score": { "type": "integer" },
+        "total": { "type": "integer" },
+        "percent": { "type": "integer" },
+        "level": {
+          "type": "string",
+          "enum": ["Needs Improvement", "Moderate Protection", "Strong Cyber Awareness"]
+        },
+        "weakHabitIds": { "type": "array" },
+        "consentGiven": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "score", "total", "percent", "level", "weakHabitIds", "consentGiven", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/userProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private learner profile and learning progress scoped to owner or admin."
+    },
+    "/quizResults/{resultId}": {
+      "schema": { "$ref": "#/entities/QuizResult" },
+      "description": "Historical quiz attempt records owned by a learner."
+    },
+    "/threatAnalyses/{analysisId}": {
+      "schema": { "$ref": "#/entities/ThreatAnalysis" },
+      "description": "Saved advisory threat detector summaries owned by a learner."
+    },
+    "/scamReports/{reportId}": {
+      "schema": { "$ref": "#/entities/ScamReport" },
+      "description": "Citizen scam reports scoped to reporter or admin triage."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Read-only admin registry checked by security rules."
+    },
+    "/cmsArticles/{articleId}": {
+      "schema": { "$ref": "#/entities/CmsArticle" },
+      "description": "Publicly readable articles managed exclusively by verified admins."
+    },
+    "/cmsQuizQuestions/{questionId}": {
+      "schema": { "$ref": "#/entities/CmsQuizQuestion" },
+      "description": "Publicly readable custom quiz questions managed exclusively by verified admins."
+    },
+    "/cmsCategories/{categoryId}": {
+      "schema": { "$ref": "#/entities/CmsCategory" },
+      "description": "Publicly readable learning categories managed exclusively by verified admins."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Publicly readable awareness announcements published exclusively by verified admins."
+    },
+    "/selfAssessments/{assessmentId}": {
+      "schema": { "$ref": "#/entities/SelfAssessment" },
+      "description": "Private, consent-gated cyber safety self-assessment results owned by the signed-in user."
+    }
+  }
+}
